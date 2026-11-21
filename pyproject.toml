@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Hapax Research Lab", email = "hrl-han@hapaxresearch.com" }]
 dependencies = [
-    "mcp>=1.26",
+    "mcp>=1.28.1",
     "httpx>=0.28.1",
     "pydantic>=2.0",
 ]
