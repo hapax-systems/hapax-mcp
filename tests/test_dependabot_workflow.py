@@ -74,7 +74,11 @@ def test_merge_targets_the_classified_head_and_labels_cannot_merge(workflow):
     assert merge["env"] == {**target, "PR_HEAD": "${{ github.event.pull_request.head.sha }}"}
     assert merge["run"] == 'gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$PR_HEAD"'
     assert jobs["label-major"]["env"] == target
-    create, label = jobs["label-major"]["steps"]
-    assert create["run"].startswith("gh label create needs-human ")
-    assert label["run"] == 'gh pr edit "$PR_NUMBER" --add-label needs-human'
-    assert all("merge" not in step["run"] for step in (create, label))
+    # The repository owns the label. A missing label must fail the only step.
+    assert jobs["label-major"]["steps"] == [
+        {
+            "name": "Label major updates",
+            "run": 'gh pr edit "$PR_NUMBER" --add-label needs-human',
+        }
+    ]
+    assert not jobs["label-major"].get("continue-on-error")

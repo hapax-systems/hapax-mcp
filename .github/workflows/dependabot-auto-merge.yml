@@ -57,10 +57,6 @@
       },
       "steps": [
         {
-          "name": "Ensure needs-human label exists",
-          "run": "gh label create needs-human --description \"Major-version dependency bump or other change requiring human review\" --color FBCA04 --force"
-        },
-        {
           "name": "Label major updates",
           "run": "gh pr edit \"$PR_NUMBER\" --add-label needs-human"
         }
